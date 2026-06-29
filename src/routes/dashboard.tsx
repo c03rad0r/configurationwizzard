@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'preact/hooks';
 import { ubusCall } from '../lib/ubus';
+import { navigate } from '../lib/router';
 
 function formatUptime(seconds: number): string {
   const d = Math.floor(seconds / 86400);
@@ -55,17 +56,19 @@ export default function Dashboard() {
   const [tollgate, setTollgate] = useState<any>(null);
   const [wallet, setWallet] = useState<any>(null);
   const [network, setNetwork] = useState<any>(null);
+  const [showSetup, setShowSetup] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   const fetchAll = useCallback(async () => {
     try {
-      const [boardData, infoData, netData, statusData, walletData] = await Promise.allSettled([
+      const [boardData, infoData, netData, statusData, walletData, configData] = await Promise.allSettled([
         ubusCall('system', 'board'),
         ubusCall('system', 'info'),
         ubusCall('network.interface', 'dump'),
         ubusCall('tollgate', 'status'),
         ubusCall('tollgate', 'wallet_balance'),
+        ubusCall('tollgate', 'config_get'),
       ]);
 
       if (boardData.status === 'fulfilled') setBoard(boardData.value);
@@ -78,6 +81,10 @@ export default function Dashboard() {
 
       if (walletData.status === 'fulfilled' && walletData.value?.success) {
         setWallet(walletData.value.data);
+      }
+
+      if (configData.status === 'fulfilled' && configData.value?.data?.config) {
+        setShowSetup(configData.value.data.config.show_setup === true);
       }
 
       setError('');
@@ -120,6 +127,24 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-md">
+      {showSetup && (
+        <div className="setup-banner animate-in" data-testid="setup-banner">
+          <div className="setup-banner-text">
+            <strong>Finish setting up your TollGate</strong>
+            <span className="text-dim">
+              Configure mints, pricing, profit share and upstream WiFi.
+            </span>
+          </div>
+          <button
+            className="btn btn-primary btn-sm"
+            data-testid="start-setup-btn"
+            onClick={() => navigate('setup')}
+          >
+            Start Setup
+          </button>
+        </div>
+      )}
+
       <InfoCard
         title="System"
         className="animate-in"

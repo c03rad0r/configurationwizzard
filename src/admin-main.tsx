@@ -6,6 +6,7 @@ import { initRouter, useRoute, navigate } from './lib/router';
 import { checkSession, isLoggedIn, isMock } from './lib/ubus';
 import Layout from './components/layout';
 import LoginPage from './routes/login';
+import SetupWizard from './routes/setup';
 
 function AdminApp() {
   const [ready, setReady] = useState(false);
@@ -59,6 +60,11 @@ function AdminApp() {
 
   if (route === 'login' || !authed) {
     return <LoginPage onLoggedIn={() => setAuthed(true)} />;
+  }
+
+  // Setup wizard runs full-screen (no header/nav chrome) but still requires auth.
+  if (route === 'setup') {
+    return <SetupWizard />;
   }
 
   return <Layout />;

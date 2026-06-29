@@ -5,6 +5,9 @@
 ## What lives here
 
 - `src/` contains the admin dashboard used by the router operator.
+  - `src/routes/setup.tsx` is the TollGate configuration wizard that guides an
+    operator through initial setup (mints, pricing, profit share, upstream
+    WiFi). See [docs/tollgate-config-wizard.md](docs/tollgate-config-wizard.md).
 - `openwrt/` contains the rpcd and uhttpd integration for deploying that admin app to the router.
 - `mockup/` contains static design references and prototype flows. These are intentionally published as static artifacts on GitHub Pages and are not bundled into the admin SPA.
 

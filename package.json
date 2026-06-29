@@ -14,6 +14,8 @@
     "demo": "VITE_MOCK=true VITE_APP=admin vite",
     "build:demo": "VITE_MOCK=true VITE_APP=admin vite build",
     "build:pages": "VITE_MOCK=true VITE_BASE_PATH=/configurationwizzard/ node scripts/build-pages.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:video": "playwright test --video=on",
     "postinstall": "node -e \"const p=require('path').join(process.cwd(),'node_modules/zimmerframe/package.json');const d=require('fs').readFileSync(p,'utf8');const j=JSON.parse(d);j.main='./src/walk.js';j.exports['.'].require='./src/walk.js';require('fs').writeFileSync(p,JSON.stringify(j,null,2))\""
   },
   "repository": {
@@ -33,6 +35,7 @@
     "vite": "^8.0.12"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@preact/preset-vite": "^2.10.5"
   }
 }
