@@ -85,7 +85,12 @@ makes.
 npx playwright test
 
 # run and record a video of the flow
-npx playwright test --video=on
+npm run test:e2e:video
 ```
 
+A recorded run of the full flow is committed at
+[docs/setup-wizard-flow.webm](setup-wizard-flow.webm) (VP8, ~7s) for reference.
+
 Videos and HTML reports land under `test-results/` and `playwright-report/`.
+Manual per-step screenshots can be regenerated with
+`node tests/browser/screenshot-wizard.mjs` (needs the preview server running).

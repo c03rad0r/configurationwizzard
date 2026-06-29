@@ -51,7 +51,6 @@ dist/
 /test-results/
 /playwright-report/
 /playwright/.cache/
-/wizard-flow.webm
 
 # Screenshots
 *.png
